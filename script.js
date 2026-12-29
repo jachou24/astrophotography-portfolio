@@ -7,7 +7,7 @@ const SITE_CONTENT = {
     subheading: "Computer Science B.S.",
     subheading2: "Astronomy B.S.",
     description: "assets/profileDescription.txt",
-    image: "assets/images/profile.jpg",
+    image: "assets/images/profile.png",
     linkedin: "https://www.linkedin.com/in/jengaunchou/",
     github: "https://github.com/jachou24",
     portfolio: "https://jachou24.github.io/"
@@ -22,7 +22,7 @@ const SITE_CONTENT = {
       description: "6-inch Celestron C6 SCT telescope. Pixel scale: 0.5 arcseconds/pixel. Exposure time: 30 seconds. Frames: 30. Total stack: 15 minutes."
     },
     {
-      image: "assets/images/pleiades.JPG",
+      image: "assets/images/pleiades.png",
       alt: "Pleiades",
       heading: "Messier 45, Pleiades star cluster",
       description: "Sky-Watcher Evostar 80ED telescope. Pixel scale: 1.5 arcseconds/pixel. Exposure time: 150 seconds. Frames: 18. Total stack: 45 minutes."
