@@ -1,0 +1,7 @@
+Hello! I'm a third-year undergraduate at the University of Massachussetts Amherst studying computer science and astronomy. Welcome to my astrophotography portfolio, check out my programming portfolio or my GitHub as well!
+
+I crafted these images of the sky for my astrophotography class in Fall 2026. Among our vast assortment of equipment, we learned to use various telescopes, a Canon SL3 camera, and an ASIAIR.
+
+My group presented our work at the UMass Astronomy astrophotography gallery walk, where we showcased processed photographs of Orion nebula, Tadpole nebula, Jupiter, and Bode's galaxy.
+
+Throughout the semester, my groupmates and I spent multiple late nights on Orchard Hill collecting data, and several days afterwards processing them using python and Siril software. Despite almost never having feeling in my fingers on these observing nights, the hands-on experience of data collection was truly invaluable and was my favorite part of this class. 

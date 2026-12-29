@@ -1,0 +1,330 @@
+/* =========================================================
+   CENTRAL LAYOUT SETTINGS
+   Change these values to adjust desktop and mobile layouts.
+   ========================================================= */
+:root {
+  --profile-width: 25%;
+  --profile-width-mobile: min(82vw, 340px);
+  --profile-background:rgb(18, 7, 35);
+  --page-background: #171717;
+  --text-color: rgb(225, 219, 235);
+  --muted-color: rgb(202, 189, 224);
+  --panel-padding: clamp(1.25rem, 3vw, 3rem);
+  --gallery-gap: 0;
+  --caption-accent: #d5a86e;
+  --transition-speed: 380ms;
+  --font-family: "DM Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background: var(--page-background);
+  color: var(--text-color);
+}
+
+.site-shell {
+  min-height: 100vh;
+}
+
+/* Desktop: fixed profile panel + independently scrolling gallery. */
+.profile-panel {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: var(--profile-width);
+  min-width: 260px;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+
+  padding: var(--panel-padding);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--profile-background);
+  transition: transform var(--transition-speed) ease,
+              width var(--transition-speed) ease;
+}
+
+.profile-content {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  margin: auto 0;
+  align-items: center;
+  text-align: center;
+  gap: 1.15rem;
+}
+
+.profile-picture {
+  display: block;
+  width: clamp(130px, 15vw, 210px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #d7d3cc;
+}
+
+/*
+.linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a66c2;
+  font-size: 2rem;
+  text-decoration: none;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.linkedin-link:hover { transform: translateY(-2px); opacity: .8; }
+*/
+
+.profile-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a66c2;
+  font-size: 2rem;
+  text-decoration: none;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.linkedin-link:hover {
+  transform: translateY(-2px);
+  opacity: .8;
+}
+
+#githubLink {
+  color: var(--text-color);
+}
+
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--text-color);
+  border-radius: 5px;
+  color: var(--text-color);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.portfolio-link:hover {
+  background: var(--text-color);
+  color: white;
+}
+
+.profile-subheading {
+  margin: 0 0 0 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-color);
+  line-height: 1.4;
+}
+
+#profileSubheading2 {
+  margin-top: -0.9rem;
+  margin-bottom: -0.3rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-color);
+  line-height: 1.2;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.4vw, 2.6rem);
+  line-height: 1.1;
+}
+
+.profile-description {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--muted-color);
+  font-size: clamp(.95rem, 1.1vw, 1.08rem);
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.profile-toggle {  display: none;  }
+
+.gallery {
+  margin-left: var(--profile-width);
+  min-height: 100vh;
+  transition: margin-left var(--transition-speed) ease;
+}
+
+/* Each item is a continuous gallery section, not a slide. */
+.gallery-item {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #292929;
+  scroll-snap-align: start;
+}
+
+.gallery-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 900ms ease;
+}
+
+.gallery-item:hover .gallery-image { transform: scale(1.025); }
+
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(0,0,0,.28));
+}
+
+.image-caption {
+  position: absolute;
+  z-index: 2;
+  right: clamp(1.25rem, 4vw, 4rem);
+  bottom: clamp(1.5rem, 5vh, 4rem);
+  width: min(360px, calc(100% - 2.5rem));
+  display: grid;
+  grid-template-columns: 3px 1fr;
+  gap: .9rem;
+  color: white;
+  text-shadow: 0 1px 10px rgba(0,0,0,.2);
+
+  background: rgba(80, 80, 80, 0.35);
+  padding: 0.85rem 1rem;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+
+.caption-bar {
+  width: 3px;
+  height: 100%;
+  min-height: 3.5rem;
+  background: var(--caption-accent);
+}
+
+.caption-copy h2 {
+  margin: 0 0 .35rem;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+
+.caption-copy p {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+/* Collapsed desktop panel (optional; class is also used on mobile). */
+.site-shell.profile-collapsed .profile-panel {
+  transform: translateX(-100%);
+}
+.site-shell.profile-collapsed .gallery {
+  margin-left: 0;
+}
+
+/* Mobile: profile becomes an overlay drawer; gallery uses full width. */
+@media (max-width: 760px) {
+  html { scroll-snap-type: y proximity; }
+
+  .profile-panel {
+    width: var(--profile-width-mobile);
+    min-width: 0;
+    padding: 4.5rem 1.5rem 2rem;
+    transform: translateX(-100%);
+    box-shadow: 12px 0 36px rgba(0,0,0,.18);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(-100%);
+    transition: transform var(--transition-speed) ease;
+  }
+
+  .profile-content { gap: 1rem; }
+  .profile-picture { width: clamp(120px, 42vw, 175px); }
+  .profile-name { font-size: 1.7rem; }
+  .profile-description { font-size: .95rem; }
+
+  .profile-toggle {
+    display: flex;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 50;
+
+    width: 44px;
+    height: 44px;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+    background: var(--profile-background);
+    color: var(--text-color);
+
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+
+  .toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .profile-panel {  transform: translateX(-100%);  }
+  .profile-panel.is-open { transform: translateX(0); }
+  .profile-panel.is-open .profile-toggle i {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+  .profile-panel.is-open .profile-toggle i::before {  content: "\\f00d";  }
+  .profile-toggle i { transition: transform var(--transition-speed) ease; }
+
+  .gallery { margin-left: 0; }
+  .gallery-item { min-height: 82svh; }
+  .image-caption { right: 1.25rem; bottom: 1.5rem; }
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
